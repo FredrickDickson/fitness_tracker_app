@@ -17,6 +17,11 @@ function RootLayoutNav() {
       <Stack.Screen name="index" options={{ headerShown: false }} />
       <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
       <Stack.Screen name="onboarding/index" options={{ headerShown: false, gestureEnabled: false }} />
+      <Stack.Screen name="profile/my-profile" options={{ headerShown: false }} />
+      <Stack.Screen name="profile/gym-network" options={{ headerShown: false }} />
+      <Stack.Screen name="profile/messages" options={{ headerShown: false }} />
+      <Stack.Screen name="profile/buddy-mode" options={{ headerShown: false }} />
+      <Stack.Screen name="profile/settings" options={{ headerShown: false }} />
     </Stack>
   );
 }

@@ -2,6 +2,8 @@ import React from 'react';
 import { View, Text, StyleSheet, Pressable, Modal, ScrollView, Platform } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { router } from 'expo-router';
+import * as Haptics from 'expo-haptics';
 import { useTheme } from '@/lib/useTheme';
 import { useApp } from '@/lib/AppContext';
 
@@ -11,18 +13,26 @@ interface ProfileDrawerProps {
 }
 
 const menuItems = [
-  { icon: 'person-outline' as const, label: 'My Profile', badge: null },
-  { icon: 'fitness-outline' as const, label: 'Gym Network', badge: null },
-  { icon: 'chatbubbles-outline' as const, label: 'Messages', badge: '3' },
-  { icon: 'people-outline' as const, label: 'Buddy Mode', badge: null },
-  { icon: 'settings-outline' as const, label: 'Settings & Data', badge: null },
+  { icon: 'person-outline' as const, label: 'My Profile', badge: null, route: '/profile/my-profile' },
+  { icon: 'fitness-outline' as const, label: 'Gym Network', badge: null, route: '/profile/gym-network' },
+  { icon: 'chatbubbles-outline' as const, label: 'Messages', badge: '3', route: '/profile/messages' },
+  { icon: 'people-outline' as const, label: 'Buddy Mode', badge: null, route: '/profile/buddy-mode' },
+  { icon: 'settings-outline' as const, label: 'Settings & Data', badge: null, route: '/profile/settings' },
 ];
 
 export function ProfileDrawer({ visible, onClose }: ProfileDrawerProps) {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
-  const { profile } = useApp();
+  const { profile, snapshots, workouts } = useApp();
   const topPad = Platform.OS === 'web' ? 67 : insets.top;
+
+  const handleNav = (route: string) => {
+    onClose();
+    setTimeout(() => {
+      router.push(route as any);
+      if (Platform.OS !== 'web') Haptics.selectionAsync();
+    }, 300);
+  };
 
   return (
     <Modal visible={visible} animationType="slide" transparent onRequestClose={onClose}>
@@ -35,7 +45,9 @@ export function ProfileDrawer({ visible, onClose }: ProfileDrawerProps) {
             </View>
             <View style={{ flex: 1 }}>
               <Text style={[styles.name, { color: theme.text }]}>{profile?.name || 'Your Name'}</Text>
-              <Text style={[styles.sub, { color: theme.textSecondary }]}>Member since {new Date().getFullYear()}</Text>
+              <Text style={[styles.sub, { color: theme.textSecondary }]}>
+                Member since {profile?.createdAt ? new Date(profile.createdAt).getFullYear() : new Date().getFullYear()}
+              </Text>
             </View>
             <Pressable onPress={onClose} hitSlop={12}>
               <Ionicons name="close" size={24} color={theme.textSecondary} />
@@ -44,12 +56,12 @@ export function ProfileDrawer({ visible, onClose }: ProfileDrawerProps) {
 
           <View style={[styles.statsRow, { backgroundColor: theme.surfaceHighlight, borderColor: theme.border }]}>
             <View style={styles.stat}>
-              <Text style={[styles.statVal, { color: theme.text }]}>3</Text>
+              <Text style={[styles.statVal, { color: theme.text }]}>{snapshots.length}</Text>
               <Text style={[styles.statLabel, { color: theme.textSecondary }]}>Snapshots</Text>
             </View>
             <View style={[styles.statDivider, { backgroundColor: theme.border }]} />
             <View style={styles.stat}>
-              <Text style={[styles.statVal, { color: theme.text }]}>12</Text>
+              <Text style={[styles.statVal, { color: theme.text }]}>{workouts.filter(w => w.completed).length}</Text>
               <Text style={[styles.statLabel, { color: theme.textSecondary }]}>Workouts</Text>
             </View>
             <View style={[styles.statDivider, { backgroundColor: theme.border }]} />
@@ -63,6 +75,7 @@ export function ProfileDrawer({ visible, onClose }: ProfileDrawerProps) {
             {menuItems.map((item, i) => (
               <Pressable
                 key={i}
+                onPress={() => handleNav(item.route)}
                 style={({ pressed }) => [styles.menuItem, pressed && { opacity: 0.6 }]}
               >
                 <Ionicons name={item.icon} size={22} color={theme.textSecondary} />
