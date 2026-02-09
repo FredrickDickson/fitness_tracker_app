@@ -1,12 +1,49 @@
-// template
-const tintColorLight = "#2f95dc";
-
-export default {
+const Colors = {
+  dark: {
+    background: '#0A0A0C',
+    surface: '#141418',
+    surfaceElevated: '#1C1C22',
+    surfaceHighlight: '#242430',
+    border: '#2A2A36',
+    borderLight: '#1E1E28',
+    text: '#F5F5F7',
+    textSecondary: '#8E8E9A',
+    textTertiary: '#5C5C6A',
+    tint: '#00E5C3',
+    tintDim: 'rgba(0, 229, 195, 0.15)',
+    accent: '#FF6B4A',
+    accentDim: 'rgba(255, 107, 74, 0.15)',
+    success: '#34D399',
+    warning: '#FBBF24',
+    error: '#EF4444',
+    tabIconDefault: '#5C5C6A',
+    tabIconSelected: '#00E5C3',
+    cardGradientStart: '#141418',
+    cardGradientEnd: '#1C1C22',
+  },
   light: {
-    text: "#000",
-    background: "#fff",
-    tint: tintColorLight,
-    tabIconDefault: "#ccc",
-    tabIconSelected: tintColorLight,
+    background: '#F8F8FA',
+    surface: '#FFFFFF',
+    surfaceElevated: '#FFFFFF',
+    surfaceHighlight: '#F0F0F4',
+    border: '#E5E5EA',
+    borderLight: '#F0F0F4',
+    text: '#1A1A1E',
+    textSecondary: '#6B6B78',
+    textTertiary: '#9E9EAA',
+    tint: '#00C4A7',
+    tintDim: 'rgba(0, 196, 167, 0.1)',
+    accent: '#FF6B4A',
+    accentDim: 'rgba(255, 107, 74, 0.1)',
+    success: '#10B981',
+    warning: '#F59E0B',
+    error: '#EF4444',
+    tabIconDefault: '#9E9EAA',
+    tabIconSelected: '#00C4A7',
+    cardGradientStart: '#FFFFFF',
+    cardGradientEnd: '#F8F8FA',
   },
 };
+
+export default Colors;
+export type ThemeColors = typeof Colors.dark;
